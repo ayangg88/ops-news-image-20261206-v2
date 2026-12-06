@@ -7,6 +7,21 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 
+PALETTE = {
+    'lead_building': '#202c37',
+    'lead_silhouette': '#17242e',
+    'flagpole': '#e9dfc9',
+    'tanker_hull': '#263542',
+    'solar_panel': '#4888ab',
+    'solar_panel_outline': '#a5d0db',
+    'mine_structure': '#3f4e51',
+    'chip_grid': '#467f87',
+    'chip_contacts': '#d3b77b',
+    'ship_window': '#3d6177',
+    'footer_text': '#f4f3ee',
+}
+
+
 HERE = Path(__file__).resolve().parent
 BG = '#23282e'
 GOLD = '#ddb775'
@@ -105,23 +120,23 @@ def scene(kind, width, height):
         d = ImageDraw.Draw(tile)
         d.ellipse((126, 92, 206, 172), fill='#f2c879')
         d.rectangle((0, 175, width, height), fill='#263440')
-        d.polygon([(0, 167), (28, 149), (116, 149), (140, 168)], fill='#202c37')
-        d.rectangle((9, 167, 137, 203), fill='#202c37')
+        d.polygon([(0, 167), (28, 149), (116, 149), (140, 168)], fill=PALETTE['lead_building'])
+        d.rectangle((9, 167, 137, 203), fill=PALETTE['lead_building'])
         for x in (24, 52, 80, 108):
             d.rectangle((x, 176, x + 10, 187), fill='#c59669')
-        d.line((161, 150, 149, 216), fill='#17242e', width=5)
-        d.line((185, 150, 198, 216), fill='#17242e', width=5)
-        d.line((154, 187, 191, 187), fill='#17242e', width=4)
-        d.rectangle((151, 132, 195, 154), fill='#17242e')
-        d.polygon([(143, 132), (174, 115), (202, 132)], fill='#17242e')
+        d.line((161, 150, 149, 216), fill=PALETTE['lead_silhouette'], width=5)
+        d.line((185, 150, 198, 216), fill=PALETTE['lead_silhouette'], width=5)
+        d.line((154, 187, 191, 187), fill=PALETTE['lead_silhouette'], width=4)
+        d.rectangle((151, 132, 195, 154), fill=PALETTE['lead_silhouette'])
+        d.polygon([(143, 132), (174, 115), (202, 132)], fill=PALETTE['lead_silhouette'])
         d.rectangle((160, 137, 186, 145), fill='#65717a')
-        d.line((49, 29, 49, 216), fill='#e9dfc9', width=3)
-        d.ellipse((46, 24, 52, 30), fill='#e9dfc9')
+        d.line((49, 29, 49, 216), fill=PALETTE['flagpole'], width=3)
+        d.ellipse((46, 24, 52, 30), fill=PALETTE['flagpole'])
         d.polygon([(51, 83), (81, 87), (110, 83), (110, 111), (80, 115), (51, 111)], fill='#eee3d6')
         for y in (88, 97, 106):
             d.line((52, y, 80, y + 4, 109, y), fill='#ad514d', width=3)
         d.rectangle((51, 83, 75, 99), fill='#344b6a')
-        d.rectangle((0, 218, width, height), fill='#17242e')
+        d.rectangle((0, 218, width, height), fill=PALETTE['lead_silhouette'])
         return tile
     palettes = {
         'tanker': ((113, 155, 172), (209, 199, 167)),
@@ -138,10 +153,10 @@ def scene(kind, width, height):
         d.rectangle((0, 42, width, height), fill='#356273')
         for offset, scale in ((-5, 1), (154, 0.62), (239, 0.48)):
             x, y, length = offset, 38, int(146 * scale)
-            d.polygon([(x, y), (x + length, y), (x + length - 12, y + 13), (x + 16, y + 13)], fill='#263542')
+            d.polygon([(x, y), (x + length, y), (x + length - 12, y + 13), (x + 16, y + 13)], fill=PALETTE['tanker_hull'])
             d.rectangle((x + 15, y - 9, x + length - 19, y), fill='#af6554')
             d.rectangle((x + length - 34, y - 25, x + length - 17, y - 8), fill='#ece8d6')
-            d.line((x + length - 27, y - 32, x + length - 27, y - 25), fill='#263542', width=2)
+            d.line((x + length - 27, y - 32, x + length - 27, y - 25), fill=PALETTE['tanker_hull'], width=2)
         for x in range(5, width, 39):
             d.line((x, 58, x + 19, 58), fill='#83a6b0', width=1)
     elif kind == 'satellite':
@@ -149,8 +164,8 @@ def scene(kind, width, height):
             d.ellipse((x, y, x + 2, y + 2), fill='#e1ded2')
         d.ellipse((-40, 40, 375, 211), fill='#4e99b0', outline='#9dd7db', width=3)
         d.polygon([(46, 56), (83, 48), (115, 53), (127, 64), (63, 65)], fill='#83a389')
-        d.polygon([(116, 17), (146, 26), (140, 44), (109, 35)], fill='#4888ab', outline='#a5d0db')
-        d.polygon([(179, 34), (208, 43), (214, 26), (185, 17)], fill='#4888ab', outline='#a5d0db')
+        d.polygon([(116, 17), (146, 26), (140, 44), (109, 35)], fill=PALETTE['solar_panel'], outline=PALETTE['solar_panel_outline'])
+        d.polygon([(179, 34), (208, 43), (214, 26), (185, 17)], fill=PALETTE['solar_panel'], outline=PALETTE['solar_panel_outline'])
         d.polygon([(146, 19), (184, 26), (178, 43), (141, 35)], fill='#ddd5b8')
         d.line((188, 18, 235, 6), fill='#f2c67a', width=2)
         d.ellipse((236, 3, 241, 8), fill='#ffde98')
@@ -159,12 +174,12 @@ def scene(kind, width, height):
         d.polygon([(0, 49), (75, 29), (140, 48), (208, 22), (width, 43), (width, height), (0, height)], fill='#b8905f')
         for y in (48, 55, 62):
             d.line((0, y, width, y), fill='#ddbd88', width=2)
-        d.line((174, 15, 153, 62), fill='#3f4e51', width=5)
-        d.line((174, 15, 197, 62), fill='#3f4e51', width=5)
-        d.line((158, 49, 190, 49), fill='#3f4e51', width=3)
-        d.line((166, 31, 183, 31), fill='#3f4e51', width=3)
-        d.ellipse((164, 7, 184, 27), outline='#3f4e51', width=3)
-        d.line((180, 10, 254, 51), fill='#3f4e51', width=2)
+        d.line((174, 15, 153, 62), fill=PALETTE['mine_structure'], width=5)
+        d.line((174, 15, 197, 62), fill=PALETTE['mine_structure'], width=5)
+        d.line((158, 49, 190, 49), fill=PALETTE['mine_structure'], width=3)
+        d.line((166, 31, 183, 31), fill=PALETTE['mine_structure'], width=3)
+        d.ellipse((164, 7, 184, 27), outline=PALETTE['mine_structure'], width=3)
+        d.line((180, 10, 254, 51), fill=PALETTE['mine_structure'], width=2)
         d.rectangle((233, 45, 282, 61), fill='#6a7670')
     elif kind == 'storm':
         for x, y, r in ((-8, 5, 30), (29, -11, 39), (78, 0, 32), (126, -13, 41), (193, 2, 29), (239, -12, 44), (291, 0, 34)):
@@ -186,14 +201,14 @@ def scene(kind, width, height):
         d.polygon([(224, 31), (238, 29), (231, 24)], fill='#f4bd78')
     elif kind == 'chip':
         for x in range(13, width, 26):
-            d.line((x, 0, x, height), fill='#467f87', width=1)
+            d.line((x, 0, x, height), fill=PALETTE['chip_grid'], width=1)
         for y in (13, 32, 51):
-            d.line((0, y, width, y), fill='#467f87', width=1)
-        d.rounded_rectangle((112, 9, 205, 57), radius=5, fill='#173b4b', outline='#d3b77b', width=2)
+            d.line((0, y, width, y), fill=PALETTE['chip_grid'], width=1)
+        d.rounded_rectangle((112, 9, 205, 57), radius=5, fill='#173b4b', outline=PALETTE['chip_contacts'], width=2)
         d.rectangle((129, 19, 189, 47), fill='#80aaad', outline='#b9d0c7')
         for x in range(120, 205, 12):
-            d.line((x, 2, x, 8), fill='#d3b77b', width=3)
-            d.line((x, 58, x, 64), fill='#d3b77b', width=3)
+            d.line((x, 2, x, 8), fill=PALETTE['chip_contacts'], width=3)
+            d.line((x, 58, x, 64), fill=PALETTE['chip_contacts'], width=3)
         d.rectangle((22, 34, 72, 62), fill='#b5c6bd')
         d.polygon([(17, 34), (47, 22), (77, 34)], fill='#90aaa6')
         d.line((238, 16, 257, 26, 271, 23, 296, 48), fill='#e5aa82', width=3)
@@ -201,12 +216,12 @@ def scene(kind, width, height):
         d.rectangle((0, 45, width, height), fill='#356c82')
         d.polygon([(10, 40), (132, 40), (117, 57), (23, 57)], fill='#e4e7df')
         d.rectangle((52, 26, 103, 41), fill='#f3f0e3')
-        d.rectangle((67, 29, 95, 35), fill='#3d6177')
+        d.rectangle((67, 29, 95, 35), fill=PALETTE['ship_window'])
         d.line((80, 13, 80, 26), fill='#2c4656', width=2)
         d.polygon([(27, 43), (42, 43), (54, 56), (39, 56)], fill='#b85951')
         d.polygon([(227, 46), (311, 46), (300, 58), (237, 58)], fill='#d5dedc')
         d.rectangle((249, 32, 285, 46), fill='#eceddf')
-        d.rectangle((254, 35, 277, 39), fill='#3d6177')
+        d.rectangle((254, 35, 277, 39), fill=PALETTE['ship_window'])
         d.arc((103, 19, 269, 72), 189, 338, fill='#eff5ed', width=5)
         d.arc((105, 23, 267, 76), 190, 337, fill='#badce1', width=2)
     return tile
@@ -289,10 +304,10 @@ def footer():
         (16, 'Gambia votes', 'Saturday vote; Barrow favoured for a third term.\nResults due Sunday night.'),
         (508, 'Yemen tension', 'Saudi-led coalition responds as Houthis\nthreaten Riyadh.'),
     ):
-        block(d, title, FOOT_HEAD, (x, 31, x + 460, 51), '#f4f3ee', max_lines=1)
+        block(d, title, FOOT_HEAD, (x, 31, x + 460, 51), PALETTE['footer_text'], max_lines=1)
         block(d, body, FOOT_BODY, (x, 54, x + 460, 88), '#cdd6dc', gap=1, max_lines=2)
         block(d, 'Reuters — 6 Dec 2026', FOOT_SOURCE, (x, 90, x + 460, 105),
-              '#f4f3ee', gap=0, max_lines=1)
+              PALETTE['footer_text'], gap=0, max_lines=1)
     d.line((492, 32, 492, 94), fill='#3a4856', width=1)
     return tile
 
